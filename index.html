@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>painhub</title>
+  <style>
+    :root {
+      --black: #050505;
+      --paper: #11100f;
+      --line: rgba(190, 180, 160, .22);
+      --muted: #77716a;
+      --text: #c9c1b5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; background: var(--black); }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(80, 68, 55, .13), transparent 58%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.008) 0px, rgba(255,255,255,.008) 1px, transparent 1px, transparent 4px),
+        #050505;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+
+    /* Мелкое зерно поверх фона */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 54px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .eyebrow {
+      color: #71685e;
+      font: 10px/1.5 "Courier New", monospace;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #d0c7ba;
+      font-size: clamp(42px, 9vw, 82px);
+      line-height: .9;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: lowercase;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    .subtitle {
+      margin-top: 21px;
+      color: #625c55;
+      font: 11px/1.7 "Courier New", monospace;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .rule {
+      width: 76px;
+      height: 1px;
+      margin: 27px auto 0;
+      background: linear-gradient(90deg, transparent, #756b5e, transparent);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      gap: 34px 22px;
+    }
+
+    .frame:nth-child(6n + 1) { grid-column: 1 / span 5; margin-top: 8px; }
+    .frame:nth-child(6n + 2) { grid-column: 8 / span 5; margin-top: 105px; }
+    .frame:nth-child(6n + 3) { grid-column: 3 / span 6; margin-top: 18px; }
+    .frame:nth-child(6n + 4) { grid-column: 9 / span 4; margin-top: 75px; }
+    .frame:nth-child(6n + 5) { grid-column: 1 / span 6; margin-top: 12px; }
+    .frame:nth-child(6n)     { grid-column: 7 / span 6; margin-top: 115px; }
+
+    .frame {
+      position: relative;
+      min-height: 0;
+      padding: 2px;
+      align-self: start;
+      background: transparent;
+      border: 1px solid rgba(176, 163, 143, .09);
+      box-shadow: 0 8px 28px rgba(0,0,0,.28);
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: saturate(.72) contrast(1.06) brightness(.82);
+      background:
+        repeating-linear-gradient(135deg, #0d0d0d 0 2px, #101010 2px 4px);
+    }
+
+    .empty {
+      position: absolute;
+      inset: 10px;
+      display: grid;
+      place-items: center;
+      color: #49443e;
+      font: 10px/1.7 "Courier New", monospace;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .frame.has-image .empty { display: none; }
+    .frame:not(.has-image) { aspect-ratio: 4 / 5; }
+
+    footer a {
+      display: inline-block;
+      color: #a79d90;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: .24em;
+      text-transform: lowercase;
+      text-decoration: none;
+      transition: color .3s ease, letter-spacing .3s ease, text-shadow .3s ease;
+    }
+    footer a:hover, footer a:focus-visible {
+      color: #d0c7ba;
+      letter-spacing: .3em;
+      text-shadow: 0 0 14px rgba(190,177,155,.18);
+      outline: none;
+    }
+
+    footer {
+      margin-top: 54px;
+      text-align: center;
+      color: #514b44;
+      font: 10px/1.8 "Courier New", monospace;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 28px, 560px); padding-top: 48px; }
+      header { margin-bottom: 38px; }
+      .gallery {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 22px 12px;
+      }
+      .frame { min-height: 0; padding: 1px; }
+      .frame:nth-child(6n + 1) { grid-column: 1 / span 4; margin-top: 0; }
+      .frame:nth-child(6n + 2) { grid-column: 3 / span 4; margin-top: 48px; }
+      .frame:nth-child(6n + 3) { grid-column: 1 / span 5; margin-top: 4px; }
+      .frame:nth-child(6n + 4) { grid-column: 3 / span 4; margin-top: 34px; }
+      .frame:nth-child(6n + 5) { grid-column: 1 / span 4; margin-top: 0; }
+      .frame:nth-child(6n)     { grid-column: 2 / span 5; margin-top: 52px; }
+      .empty { inset: 7px; font-size: 9px; }
+    }
+
+    @media (max-width: 390px) {
+      .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .frame:not(.has-image) { aspect-ratio: 5 / 4; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>painhub</h1>
+    </header>
+
+    <section class="gallery" aria-label="Фотографии">
+      <article class="frame">
+        <img src="images/photo1.webp" alt="Фотография 1" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 01<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo2.webp" alt="Фотография 2" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 02<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo3.webp" alt="Фотография 3" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 03<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo4.webp" alt="Фотография 4" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 04<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo5.webp" alt="Фотография 5" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 05<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo6.webp" alt="Фотография 6" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 06<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo7.webp" alt="Фотография 7" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 07<br>— — —</div>
+      </article>
+      <article class="frame">
+        <img src="images/photo8.webp" alt="Фотография 8" loading="lazy"
+             onload="this.parentElement.classList.add('has-image')"
+             onerror="this.style.display='none'">
+        <div class="empty">image 08<br>— — —</div>
+      </article>
+    </section>
+
+    <footer><a href="https://youtu.be/eyEsMxp8qtE?si=L75Mu8dUOfhRyZwW" target="_blank" rel="noopener noreferrer">lxve cvlt</a></footer>
+  </main>
+</body>
+</html>
