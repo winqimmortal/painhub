@@ -20,8 +20,9 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class IronMinerClient implements ClientModInitializer {
     // Approximate angles for a three-block-high wall: top, middle, bottom.
+    // The lower target is angled farther down to include iron blocks at foot level.
     // Yaw is never changed, so the player can steer horizontally.
-    private static final float[] PITCH_LEVELS = {-18.0F, 1.0F, 20.0F};
+    private static final float[] PITCH_LEVELS = {-18.0F, 1.0F, 30.0F};
 
     private static final double REACH = 4.5D;
     private static final float PITCH_STEP_PER_TICK = 2.5F;
