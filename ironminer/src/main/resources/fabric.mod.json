@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ironminer",
+  "version": "${version}",
+  "name": "Iron Miner",
+  "description": "Client-side helper that walks forward and only mines exact iron blocks in a three-level sweep.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.ironminer.IronMinerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
